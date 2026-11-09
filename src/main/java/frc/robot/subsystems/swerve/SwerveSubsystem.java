@@ -1,0 +1,43 @@
+package frc.robot.subsystems.swerve;
+
+import java.io.File;
+import java.util.function.Supplier;
+
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.Filesystem;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import swervelib.SwerveDrive;
+import swervelib.parser.SwerveParser;
+import swervelib.telemetry.SwerveDriveTelemetry;
+import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
+
+public class SwerveSubsystem extends SubsystemBase {
+
+    private final SwerveDrive drive;
+    
+    public SwerveSubsystem() {
+
+        SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
+
+        try {
+            drive = new SwerveParser(
+                new File(
+                    Filesystem.getDeployDirectory(), 
+                    "swerve")
+            ).createSwerveDrive(SwerveConstants.MAX_SPEED);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public SwerveDrive getDrive() {
+        return drive;
+    }
+
+    public Command drive(Supplier<ChassisSpeeds> speeds) {
+        return run(() -> drive.driveFieldOriented(speeds.get()));
+    }
+
+
+}
