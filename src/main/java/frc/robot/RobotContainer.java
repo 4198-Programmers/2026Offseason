@@ -14,6 +14,7 @@ import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 /**
@@ -31,6 +32,8 @@ public class RobotContainer {
   private final Joystick leftJoystick = new Joystick(0);
   private final Joystick middleJoystick = new Joystick(1);
   private final Joystick rightJoystick = new Joystick(2);
+
+  private final JoystickButton zeroGyro = new JoystickButton(leftJoystick, 3);
 
   SwerveInputStream stream = SwerveInputStream.of(
     swerve.getDrive(), 
@@ -60,7 +63,7 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    
+    zeroGyro.onTrue(swerve.zeroGyro());
   }
 
   /**
