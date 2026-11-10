@@ -4,17 +4,13 @@
 
 package frc.robot;
 
-import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
-import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 /**
@@ -28,21 +24,22 @@ public class RobotContainer {
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final SwerveSubsystem swerve = new SwerveSubsystem();
 
-  // The robot's joysticks are defined here...
-  private final Joystick leftJoystick = new Joystick(0);
-  private final Joystick middleJoystick = new Joystick(1);
-  private final Joystick rightJoystick = new Joystick(2);
-
-  private final JoystickButton zeroGyro = new JoystickButton(leftJoystick, 3);
+  // The robot's controllers are defined here...
+  private final CommandXboxController driver = new CommandXboxController(0);
+  private final CommandXboxController operator = new CommandXboxController(1);
 
   SwerveInputStream stream = SwerveInputStream.of(
     swerve.getDrive(), 
-    () -> -leftJoystick.getY(),
-    () -> -leftJoystick.getX())
-    .withControllerRotationAxis(() -> middleJoystick.getX())
-    .deadband(SwerveConstants.DEADBAND)
-    .scaleTranslation(0.8)
-    .allianceRelativeControl(true);
+    () -> Math.copySign(driver.getLeftY() * driver.getLeftY(), -driver.getLeftY()),
+    () -> Math.copySign(driver.getLeftX() * driver.getLeftX(), -driver.getLeftX()))
+    .withControllerRotationAxis(() -> driver.getRightX() / 1.5)
+    // .deadband(SwerveConstants.DEADBAND)
+    .scaleTranslation(1.0)
+    .allianceRelativeControl(true)
+    // .cubeRotationControllerAxis(true)
+    // .cubeTranslationControllerAxis(true)
+    ;
+  
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -63,7 +60,8 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    zeroGyro.onTrue(swerve.zeroGyro());
+    // Zero Gyro
+    driver.y().onTrue(swerve.zeroGyroCommand());
   }
 
   /**

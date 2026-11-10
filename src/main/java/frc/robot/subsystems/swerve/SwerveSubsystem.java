@@ -3,6 +3,8 @@ package frc.robot.subsystems.swerve;
 import java.io.File;
 import java.util.function.Supplier;
 
+import edu.wpi.first.math.filter.SlewRateLimiter;
+import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -30,7 +32,10 @@ public class SwerveSubsystem extends SubsystemBase {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        drive.getGyro().setOffset(new Rotation3d(0, 0, Math.PI / 2));
     }
+
+    
 
     public SwerveDrive getDrive() {
         return drive;
@@ -40,9 +45,9 @@ public class SwerveSubsystem extends SubsystemBase {
         return run(() -> drive.driveFieldOriented(speeds.get()));
     }
 
-    public Command zeroGyro() {
+    public Command zeroGyroCommand() {
         return Commands.runOnce(
-            this::zeroGyro, 
+            drive::zeroGyro, 
             this
         );
     }
