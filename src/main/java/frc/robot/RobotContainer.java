@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
+import frc.robot.subsystems.IntakeSubsystem;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -22,6 +23,7 @@ public class RobotContainer {
   // The robot's subsystems are defined here...
   private final SwerveSubsystem swerve = new SwerveSubsystem();
   private final AcceleratorSubsystem accelerator = new AcceleratorSubsystem();
+  private final IntakeSubsystem intake = new IntakeSubsystem();
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);
