@@ -95,7 +95,7 @@ public class Motor {
      * @param rpm - the desired velocity of the motor in rotations per minute
      * @return The motor now set to a velocity
      */
-    public Motor setVelocity(double rpm) {
+    public Motor setRPM(double rpm) {
         pid.setSetpoint(rpm, ControlType.kVelocity);
         return this;
     }
@@ -199,11 +199,11 @@ public class Motor {
      */
     public double getError() {
 
-        var type = pid.getControlType();
+        var controlType = pid.getControlType();
 
         var stpnt = getSetpoint();
 
-        switch (type) {
+        switch (controlType) {
 
             case kPosition -> {
                 return stpnt - getPosition();
@@ -213,20 +213,19 @@ public class Motor {
                 return stpnt - getVelocity();
             }
 
-            case kCurrent -> {
-                return stpnt - getCurrent();
-            }
-
-            case kVoltage -> {
-                return stpnt - getVoltage();
-            }
-
             default -> {
                 throw new IllegalArgumentException(
                     "Must either input ControlType.kPosition or ControlType.kVelocity; other control types are not supported."
                 );
             }
         }
+    }
+
+    /**
+     * @param rotations - the amount of rotations to reset the encoder to
+     */
+    public void resetPosition(double rotations) {
+        encoder.setPosition(rotations);
     }
 
     /**

@@ -1,11 +1,15 @@
 package com.team4198.lib.subsystems;
 
+import java.util.Objects;
+import java.util.function.DoubleSupplier;
+
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class SimpleMotorSubsystem extends SubsystemBase {
+public abstract class SimpleMotorSubsystem extends SubsystemBase {
 
     protected final SimpleMotorSubsystemConstants constants;
 
@@ -13,9 +17,31 @@ public class SimpleMotorSubsystem extends SubsystemBase {
 
     public SimpleMotorSubsystem(SimpleMotorSubsystemConstants constants) {
 
-        this.constants = constants;
+        this.constants = Objects.requireNonNull(constants, "constants");
 
-        this.leader = constants.getLeader();
+        this.leader = Objects.requireNonNull(
+            constants.getLeader(), 
+            getClass().getSimpleName() + " has no leader motor"
+        );
+
+        for (var f : constants.getFollowers()) {
+            leader.addFollower(f.motor(), f.inverted());
+        }
+
+        setName(constants.getName());
+    }
+
+    /**
+     * Please note that if you override the periodic method, position, velocity, and current telemetry will be stopped.
+     */
+    @Override
+    public void periodic() {
+
+        SmartDashboard.putNumber(constants.getName() + "/position", getPosition());
+
+        SmartDashboard.putNumber(constants.getName() + "/velocity", getVelocity());
+        
+        SmartDashboard.putNumber(constants.getName() + "/current", getCurrent());
     }
 
     /**
@@ -24,32 +50,29 @@ public class SimpleMotorSubsystem extends SubsystemBase {
      * @return A command that runs the motor(s) at a speed until interrupted, then stops.
      */
     public Command setPct(double pct) {
-
-        checkLeader();
-
         return runEnd(
             () -> leader.setPct(pct),
-            () -> leader.stop()
+            leader::stop
+        );
+    }
+
+    public Command setPct(DoubleSupplier pct) {
+        return runEnd(
+            () -> leader.setPct(pct.getAsDouble()), 
+            leader::stop
         );
     }
 
     public Command setRPM(double rpm) {
-
-        checkLeader();
-
         return runEnd(
-            () -> leader.setVelocity(rpm),
-            () -> leader.stop()
+            () -> leader.setRPM(rpm),
+            leader::stop
         );
     }
 
     public Command setPosition(double rotations) {
-        
-        checkLeader();
-
-        return runEnd(
-            () -> leader.setPosition(rotations), 
-            () -> leader.stop()
+        return runOnce(
+            () -> leader.setPosition(rotations)
         );
     }
 
@@ -57,7 +80,11 @@ public class SimpleMotorSubsystem extends SubsystemBase {
      * @return The command that stops the motor(s)
      */
     public Command stop() {
-        return setPct(0);
+        return runOnce(leader::stop);
+    }
+
+    public Command zero() {
+        return runOnce(() -> leader.resetPosition(0)).ignoringDisable(true);
     }
 
     /**
@@ -103,17 +130,11 @@ public class SimpleMotorSubsystem extends SubsystemBase {
     }
 
     /**
-     * Checks to see if the leader is null. Used before controlling a motor.
+     * @param tolerance - tolerance on either side of the setpoint
+     * 
+     * @return True when the measurement is at the setpoint within +/- the tolerance
      */
-    private void checkLeader() {
-        if (leader == null) {
-            throw new IllegalArgumentException(
-                "Leader motor is not set for" + this.getClass().getSimpleName()
-            );
-        }
+    public boolean atSetpoint(double tolerance) {
+        return Math.abs(getError()) <= tolerance;
     }
-
-
-
-
 }

@@ -1,20 +1,26 @@
 package com.team4198.lib.subsystems;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class SimpleMotorSubsystemConstants {
 
-    private String name = "UNNAMED";
+    public record FollowerConfig(Motor motor, boolean inverted) {}
+
+    private final String name;
 
     private Motor leader;
 
-    private List<Motor> followers = new ArrayList<>();
+    private final List<FollowerConfig> followers = new ArrayList<>();
 
     public SimpleMotorSubsystemConstants(String name) {
         this.name = name;
     }
 
+    /**
+     * @return The name of the subsystem
+     */
     public String getName() {
         return name;
     }
@@ -27,17 +33,23 @@ public class SimpleMotorSubsystemConstants {
     }
 
     /**
-     * @param controller - a follower motor to add to the config
+     * @param follower - a follower motor to add to follow the leader
+     */
+    public void addFollower(Motor follower) {
+        addFollower(follower, false);
+    }
+
+    /**
+     * @param follower - a follower motor to add to follow the leader
+     * @param inverted - whether or not the follower is inverted compared to the leader
      */
     public void addFollower(Motor follower, boolean inverted) {
         if (leader == null) {
-            throw new IllegalArgumentException("Must have a leader motor before you add a follower motor");
+            throw new IllegalArgumentException(
+                "Must have a leader motor before you add a follower motor"
+            );
         }
-
-        followers.add(follower);
-
-        leader.addFollower(follower, inverted);
-
+        followers.add(new FollowerConfig(follower, inverted));
     }
 
     /**
@@ -52,16 +64,16 @@ public class SimpleMotorSubsystemConstants {
      * @return The follower motor at the specified index
      */
     public Motor getFollower(int index) {
-        if (index < 0 || index > followers.size() - 1) {
+        if (index < 0 || index >= followers.size()) {
             throw new IllegalArgumentException("Index is out of bounds");
         }
-        return followers.get(index);
+        return followers.get(index).motor();
     }
 
     /**
      * @return The list of follower motors in this config
      */
-    public List<Motor> getFollowers() {
-        return followers;
+    public List<FollowerConfig> getFollowers() {
+        return Collections.unmodifiableList(followers);
     }
 }
