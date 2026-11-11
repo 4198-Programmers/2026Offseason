@@ -4,9 +4,6 @@
 
 package frc.robot;
 
-import frc.robot.commands.Autos;
-import frc.robot.subsystems.ExampleSubsystem;
-import frc.robot.subsystems.swerve.SwerveConstants;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -21,30 +18,25 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 public class RobotContainer {
   // The robot's subsystems are defined here...
-  private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final SwerveSubsystem swerve = new SwerveSubsystem();
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);
   private final CommandXboxController operator = new CommandXboxController(1);
 
-  SwerveInputStream stream = SwerveInputStream.of(
+  SwerveInputStream swerveInputSupplier = SwerveInputStream.of(
     swerve.getDrive(), 
     () -> Math.copySign(driver.getLeftY() * driver.getLeftY(), -driver.getLeftY()),
     () -> Math.copySign(driver.getLeftX() * driver.getLeftX(), -driver.getLeftX()))
     .withControllerRotationAxis(() -> driver.getRightX() / 1.5)
-    // .deadband(SwerveConstants.DEADBAND)
     .scaleTranslation(1.0)
-    .allianceRelativeControl(true)
-    // .cubeRotationControllerAxis(true)
-    // .cubeTranslationControllerAxis(true)
-    ;
+    .allianceRelativeControl(true);
   
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
 
-    swerve.setDefaultCommand(swerve.drive(stream));
+    swerve.setDefaultCommand(swerve.drive(swerveInputSupplier));
     
     // Configure the trigger bindings
     configureBindings();
@@ -71,6 +63,6 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return Autos.exampleAuto(m_exampleSubsystem);
+    return null;
   }
 }

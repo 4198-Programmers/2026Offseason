@@ -35,8 +35,6 @@ public class SwerveSubsystem extends SubsystemBase {
         drive.getGyro().setOffset(new Rotation3d(0, 0, Math.PI / 2));
     }
 
-    
-
     public SwerveDrive getDrive() {
         return drive;
     }
@@ -51,6 +49,4 @@ public class SwerveSubsystem extends SubsystemBase {
             this
         );
     }
-
-
 }
