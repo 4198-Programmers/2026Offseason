@@ -8,8 +8,8 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.subsystems.HoodConstants;
-import frc.robot.subsystems.HoodSubsystem;
+import frc.robot.subsystems.hood.HoodConstants;
+import frc.robot.subsystems.hood.HoodSubsystem;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -29,7 +29,7 @@ public class RobotContainer {
 
   public RobotContainer() {
 
-    hood.setDefaultCommand(hood.setPct(operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
+    hood.setDefaultCommand(hood.setPct(() -> operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
 
     // Configure the trigger bindings
     configureBindings();
