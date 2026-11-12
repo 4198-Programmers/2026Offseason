@@ -10,10 +10,13 @@ import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+
 import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
 import frc.robot.subsystems.door.DoorSubsystem;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.transfer.TransferSubsystem;
+import frc.robot.subsystems.hood.HoodConstants;
+import frc.robot.subsystems.hood.HoodSubsystem;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -28,6 +31,7 @@ public class RobotContainer {
   private final IntakeSubsystem intake = new IntakeSubsystem();
   private final TransferSubsystem transfer = new TransferSubsystem();
   private final DoorSubsystem door = new DoorSubsystem();
+  private final HoodSubsystem hood = new HoodSubsystem();
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);
@@ -48,6 +52,8 @@ public class RobotContainer {
 
     swerve.setDefaultCommand(swerve.drive(swerveInputSupplier));
     
+    hood.setDefaultCommand(hood.setPct(() -> operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
+
     // Configure the trigger bindings
     configureBindings();
   }
