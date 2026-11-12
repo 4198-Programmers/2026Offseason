@@ -7,9 +7,9 @@ import com.team4198.lib.subsystems.SimpleMotorSubsystemConstants;
 
 public class DoorConstants {
     
-    public static final double OPEN_DOOR_SPEED = 0.45;
+    public static final double OPEN_DOOR_SPEED = -0.45;
 
-    public static final double CLOSE_DOOR_SPEED = -0.35;
+    public static final double CLOSE_DOOR_SPEED = 0.35;
 
     public static final double REVERSE_SOFT_LIMIT = -60.7;
 

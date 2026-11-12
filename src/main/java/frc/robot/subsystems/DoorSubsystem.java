@@ -25,7 +25,7 @@ public class DoorSubsystem extends SimpleMotorSubsystem {
     public Command close() {
         return runEnd(
             () -> {
-                if (limitSwitch.get()) {
+                if (!limitSwitch.get()) {
                     leader.resetPosition(0);
                     leader.stop();
                 } else {
