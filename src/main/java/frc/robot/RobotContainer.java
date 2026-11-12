@@ -4,10 +4,15 @@
 
 package frc.robot;
 
+import org.ejml.dense.row.misc.TransposeAlgs_CDRM;
+
+import com.pathplanner.lib.auto.NamedCommands;
+
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
@@ -64,6 +69,17 @@ public class RobotContainer {
   private void configureBindings() {
     // Zero Gyro
     driver.y().onTrue(swerve.zeroGyroCommand());
+  }
+
+  public void configurePathPlanner() {
+    NamedCommands.registerCommand("IntakeCommand", 
+      intake.intake());
+    NamedCommands.registerCommand("ShooterCommand",
+      null);
+    NamedCommands.registerCommand("TransferCommand",
+      new WaitCommand(2).andThen(transfer.intake()));
+    NamedCommands.registerCommand("TransferCommandInstant", transfer.intake());
+
   }
 
   /**

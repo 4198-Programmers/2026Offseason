@@ -1,0 +1,106 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Right-Balls"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "OpenDoorWithDelay"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "UpHalf"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "ToRightBalls"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Balls-Right"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Ball-Right-Shoot"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "RotateToHubCommand"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "ShooterCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TransferCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "CloseDoorCommand"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

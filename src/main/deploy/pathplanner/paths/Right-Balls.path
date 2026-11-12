@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.440433333333334,
+        "y": 0.6341888888888878
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.730377777777778,
+        "y": 0.7803555555555546
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.188366666666667,
+        "y": 1.1311555555555548
+      },
+      "prevControl": {
+        "x": 7.188366666666667,
+        "y": 0.8193333333333328
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Right-Balls"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 1.5,
+    "rotation": -119.99999999999999
+  },
+  "reversed": false,
+  "folder": "Neutral Zone",
+  "idealStartingState": {
+    "velocity": 3.0,
+    "rotation": -90.0
+  },
+  "useDefaultConstraints": true
+}
