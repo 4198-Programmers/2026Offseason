@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.door;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;

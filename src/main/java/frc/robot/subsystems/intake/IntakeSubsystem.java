@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.intake;
 
 import com.team4198.lib.subsystems.SimpleMotorSubsystem;
 
