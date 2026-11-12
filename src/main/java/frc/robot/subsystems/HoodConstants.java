@@ -33,7 +33,7 @@ public class HoodConstants {
         }
     }
 
-    public static final SimpleMotorSubsystemConstants CONSTANTS = new SimpleMotorSubsystemConstants("Hood Subsystems");
+    public static final SimpleMotorSubsystemConstants CONSTANTS = new SimpleMotorSubsystemConstants("Hood Subsystem");
 
     static {
         CONSTANTS.setLeader(
