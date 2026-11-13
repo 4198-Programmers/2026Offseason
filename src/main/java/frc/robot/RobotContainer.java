@@ -117,7 +117,11 @@ public class RobotContainer {
     );
 
     // Switch Slowed Swerve State
-    driver.leftBumper().onTrue(swerve.switchSlowedState());
+    driver.leftBumper().whileTrue(
+      Commands.startEnd(
+        () -> swerve.setSlowed(true), () -> swerve.setSlowed(false)
+      )
+    );
   }
 
   /**

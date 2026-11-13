@@ -12,6 +12,7 @@ import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import swervelib.SwerveDrive;
 import swervelib.parser.SwerveParser;
@@ -76,10 +77,8 @@ public class SwerveSubsystem extends SubsystemBase {
         drive.addVisionMeasurement(pose, timestampSeconds, stdDevs);
     }
 
-    public Command switchSlowedState() {
-        return runOnce(
-            () -> isSlowed = !isSlowed
-        );
+    public void setSlowed(boolean b) {
+        isSlowed = b;
     }
 
 
