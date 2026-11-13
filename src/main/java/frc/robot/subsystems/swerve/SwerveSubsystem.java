@@ -3,9 +3,13 @@ package frc.robot.subsystems.swerve;
 import java.io.File;
 import java.util.function.Supplier;
 
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -51,6 +55,10 @@ public class SwerveSubsystem extends SubsystemBase {
 
     public double getDistMetersTo(Translation2d target) {
         return drive.getPose().getTranslation().getDistance(target);
+    }
+
+    public void addVisionMeasurement(Pose2d pose, double timestampSeconds, Matrix<N3, N1> stdDevs) {
+        drive.addVisionMeasurement(pose, timestampSeconds, stdDevs);
     }
 
 
