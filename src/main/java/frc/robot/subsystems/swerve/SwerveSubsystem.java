@@ -21,6 +21,8 @@ import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
 public class SwerveSubsystem extends SubsystemBase {
 
     private final SwerveDrive drive;
+
+    private boolean isSlowed = false;
     
     public SwerveSubsystem() {
 
@@ -44,7 +46,14 @@ public class SwerveSubsystem extends SubsystemBase {
     }
 
     public Command drive(Supplier<ChassisSpeeds> speeds) {
-        return run(() -> drive.driveFieldOriented(speeds.get()));
+        return run(
+            () -> drive.driveFieldOriented(
+                speeds.get().times(isSlowed 
+                    ? SwerveConstants.SLOW_SWERVE_SCALAR 
+                    : 1
+                )
+            )
+        );
     }
 
     public Command zeroGyroCommand() {
@@ -65,6 +74,12 @@ public class SwerveSubsystem extends SubsystemBase {
 
     public void addVisionMeasurement(Pose2d pose, double timestampSeconds, Matrix<N3, N1> stdDevs) {
         drive.addVisionMeasurement(pose, timestampSeconds, stdDevs);
+    }
+
+    public Command switchSlowedState() {
+        return runOnce(
+            () -> isSlowed = !isSlowed
+        );
     }
 
 

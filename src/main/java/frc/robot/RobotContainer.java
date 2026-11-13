@@ -115,6 +115,9 @@ public class RobotContainer {
     operator.rightBumper().whileTrue(
       transfer.in()
     );
+
+    // Switch Slowed Swerve State
+    driver.leftBumper().onTrue(swerve.switchSlowedState());
   }
 
   /**
