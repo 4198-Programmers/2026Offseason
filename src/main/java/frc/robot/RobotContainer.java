@@ -76,7 +76,7 @@ public class RobotContainer {
     );
 
     // Outtake
-    driver.rightTrigger().whileTrue(
+    driver.leftTrigger().whileTrue(
       intake.out()
     );
 
