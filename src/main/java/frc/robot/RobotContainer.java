@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import com.team4198.lib.util.RobotInfo;
+
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
@@ -32,8 +34,8 @@ public class RobotContainer {
   private final IntakeSubsystem intake = new IntakeSubsystem();
   private final TransferSubsystem transfer = new TransferSubsystem();
   private final DoorSubsystem door = new DoorSubsystem();
-  private final HoodSubsystem hood = new HoodSubsystem(swerve);
-  private final LauncherSubsystem launcher = new LauncherSubsystem(swerve);
+  private final HoodSubsystem hood = new HoodSubsystem(swerve::metersToHub);
+  private final LauncherSubsystem launcher = new LauncherSubsystem(swerve::metersToHub);
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);

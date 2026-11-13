@@ -1,20 +1,19 @@
 package frc.robot.subsystems.launcher;
 
+import java.util.function.DoubleSupplier;
+
 import com.team4198.lib.subsystems.SimpleMotorSubsystem;
-import com.team4198.lib.util.RobotInfo;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.FieldConstants;
-import frc.robot.subsystems.swerve.SwerveSubsystem;
 
 public class LauncherSubsystem extends SimpleMotorSubsystem {
-    
-    private final SwerveSubsystem swerve;
 
-    public LauncherSubsystem(SwerveSubsystem swerve) {
+    private DoubleSupplier metersToHub;
+    
+    public LauncherSubsystem(DoubleSupplier metersToHub) {
         super(LauncherConstants.CONSTANTS);
 
-        this.swerve = swerve;
+        this.metersToHub = metersToHub;
     }
 
     public Command runWithInterpolation() {
@@ -22,11 +21,7 @@ public class LauncherSubsystem extends SimpleMotorSubsystem {
             () -> {
                 leader.setRPM(
                     ShotCalculator.getRPM(
-                        swerve.getDistMetersTo(
-                            RobotInfo.isRedAlliance()
-                                ? FieldConstants.RED_HUB_POSITION
-                                : FieldConstants.BLUE_HUB_POSITION
-                        )
+                        metersToHub.getAsDouble()
                     )
                 );
             },
