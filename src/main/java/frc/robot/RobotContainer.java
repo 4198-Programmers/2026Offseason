@@ -11,10 +11,10 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-
 import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
 import frc.robot.subsystems.door.DoorSubsystem;
 import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.launcher.LauncherSubsystem;
 import frc.robot.subsystems.transfer.TransferSubsystem;
 import frc.robot.subsystems.hood.HoodConstants;
 import frc.robot.subsystems.hood.HoodSubsystem;
@@ -32,7 +32,8 @@ public class RobotContainer {
   private final IntakeSubsystem intake = new IntakeSubsystem();
   private final TransferSubsystem transfer = new TransferSubsystem();
   private final DoorSubsystem door = new DoorSubsystem();
-  private final HoodSubsystem hood = new HoodSubsystem();
+  private final HoodSubsystem hood = new HoodSubsystem(swerve);
+  private final LauncherSubsystem launcher = new LauncherSubsystem(swerve);
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);
@@ -98,8 +99,26 @@ public class RobotContainer {
     // Close Door + Intake
     new Trigger(() -> operator.getLeftY() > 0).whileTrue(
       Commands.parallel(
-        door.open(),
+        door.close(),
         intake.in()
+      )
+    );
+
+    // Auto Launch + Auto Hood + Accelerator
+    operator.rightTrigger().whileTrue(
+      Commands.parallel(
+        launcher.runWithInterpolation(),
+        accelerator.in(),
+        hood.runWithInterpolation()
+      )
+    );
+
+    // Manual Launch + Auto Hood + Accelerator
+    operator.leftTrigger().whileTrue(
+      Commands.parallel(
+        launcher.runDefault(),
+        accelerator.in(),
+        hood.goToDefaultPosition()
       )
     );
 
