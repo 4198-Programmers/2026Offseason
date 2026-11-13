@@ -3,8 +3,11 @@ package frc.robot.subsystems.swerve;
 import java.io.File;
 import java.util.function.Supplier;
 
+import com.team4198.lib.util.RobotInfo;
+
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -43,13 +46,24 @@ public class SwerveSubsystem extends SubsystemBase {
         return drive;
     }
 
+    public Pose2d getPose() {
+        return drive.getPose();
+    }
+
     public Command drive(Supplier<ChassisSpeeds> speeds) {
         return run(() -> drive.driveFieldOriented(speeds.get()));
     }
 
     public Command zeroGyroCommand() {
         return runOnce(
-            drive::zeroGyro
+            () -> {
+                if (RobotInfo.isBlueAlliance()) {
+                    drive.zeroGyro();
+                } else {
+                    drive.zeroGyro();
+                    drive.resetOdometry(new Pose2d(getPose().getTranslation(), Rotation2d.fromDegrees(180)));
+                }
+            }
         );
     }
 
@@ -66,6 +80,4 @@ public class SwerveSubsystem extends SubsystemBase {
     public void addVisionMeasurement(Pose2d pose, double timestampSeconds, Matrix<N3, N1> stdDevs) {
         drive.addVisionMeasurement(pose, timestampSeconds, stdDevs);
     }
-
-
 }

@@ -16,6 +16,7 @@ import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
 import frc.robot.subsystems.door.DoorSubsystem;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.transfer.TransferSubsystem;
+import frc.robot.subsystems.vision.VisionSubsystem;
 import frc.robot.subsystems.hood.HoodConstants;
 import frc.robot.subsystems.hood.HoodSubsystem;
 
@@ -33,6 +34,7 @@ public class RobotContainer {
   private final TransferSubsystem transfer = new TransferSubsystem();
   private final DoorSubsystem door = new DoorSubsystem();
   private final HoodSubsystem hood = new HoodSubsystem();
+  private final VisionSubsystem vision = new VisionSubsystem(swerve::addVisionMeasurement, swerve::getPose);
 
   // The robot's controllers are defined here...
   private final CommandXboxController driver = new CommandXboxController(0);
