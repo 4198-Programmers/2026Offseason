@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -68,8 +69,52 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
+
+    // Intake
+    driver.rightTrigger().whileTrue(
+      intake.in()
+    );
+
+    // Outtake
+    driver.rightTrigger().whileTrue(
+      intake.out()
+    );
+
+    // Entrench
+    driver.a().whileTrue(
+      swerve.entrench()
+    );
+
     // Zero Gyro
-    driver.y().onTrue(swerve.zeroGyroCommand());
+    driver.y().onTrue(
+      swerve.zeroGyroCommand()
+    );
+
+    // Open Door
+    new Trigger(() -> operator.getLeftY() < 0).whileTrue(
+      door.open()
+    );
+
+    // Close Door + Intake
+    new Trigger(() -> operator.getLeftY() > 0).whileTrue(
+      Commands.parallel(
+        door.open(),
+        intake.in()
+      )
+    );
+
+    // Reverse (Accelerator + Transfer)
+    operator.leftBumper().whileTrue(
+      Commands.parallel(
+        accelerator.out(),
+        transfer.out()
+      )
+    );
+
+    // Transfer
+    operator.rightBumper().whileTrue(
+      transfer.in()
+    );
   }
 
   /**

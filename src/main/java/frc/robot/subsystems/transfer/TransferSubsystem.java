@@ -9,11 +9,11 @@ public class TransferSubsystem extends SimpleMotorSubsystem {
         super(TransferConstants.CONSTANTS);
     }
 
-    public Command intake() {
+    public Command in() {
         return setPct(TransferConstants.MOTOR_SPEED);
     }
 
-    public Command outtake() {
+    public Command out() {
         return setPct(-TransferConstants.MOTOR_SPEED);
     }
 }

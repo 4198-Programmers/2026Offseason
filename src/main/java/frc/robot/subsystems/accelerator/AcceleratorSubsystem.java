@@ -9,11 +9,11 @@ public class AcceleratorSubsystem extends SimpleMotorSubsystem {
         super(AcceleratorConstants.CONSTANTS);
     }
 
-    public Command runForwards() {
+    public Command in() {
         return setPct(AcceleratorConstants.MOTOR_SPEED);
     }
 
-    public Command runBackwards() {
+    public Command out() {
         return setPct(-AcceleratorConstants.MOTOR_SPEED);
     }
 }

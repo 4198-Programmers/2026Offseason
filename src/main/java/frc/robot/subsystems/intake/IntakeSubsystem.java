@@ -9,11 +9,11 @@ public class IntakeSubsystem extends SimpleMotorSubsystem {
         super(IntakeConstants.CONSTANTS);
     }
 
-    public Command intake() {
+    public Command in() {
         return setPct(IntakeConstants.INTAKE_SPEED);
     }
 
-    public Command outtake() {
+    public Command out() {
         return setPct(IntakeConstants.OUTTAKE_SPEED);
     }
 }

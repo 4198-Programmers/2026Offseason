@@ -53,6 +53,12 @@ public class SwerveSubsystem extends SubsystemBase {
         );
     }
 
+    public Command entrench() {
+        return run(
+            drive::lockPose
+        );
+    }
+
     public double getDistMetersTo(Translation2d target) {
         return drive.getPose().getTranslation().getDistance(target);
     }
