@@ -5,13 +5,19 @@
     "data": {
       "commands": [
         {
+          "type": "path",
+          "data": {
+            "pathName": "rightTrench-rightTrenchExit"
+          }
+        },
+        {
           "type": "race",
           "data": {
             "commands": [
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Right-Balls"
+                  "pathName": "rightTrenchExit-rightBallCollectStart"
                 }
               },
               {
@@ -36,7 +42,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "UpHalf"
+                  "pathName": "rightBallCollectStart-rightBallCollectEnd"
                 }
               },
               {
@@ -51,25 +57,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "ToRightBalls"
+            "pathName": "rightBallCollectEnd-rightTrenchExit"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Balls-Right"
+            "pathName": "rightTrenchExit-rightTrenchEnter"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Ball-Right-Shoot"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "RotateToHubCommand"
+            "pathName": "rightTrenchEnter-rightShoot"
           }
         },
         {

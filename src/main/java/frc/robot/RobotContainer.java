@@ -4,14 +4,12 @@
 
 package frc.robot;
 
-import org.ejml.dense.row.misc.TransposeAlgs_CDRM;
-
 import com.pathplanner.lib.auto.NamedCommands;
 
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -27,6 +25,7 @@ import frc.robot.subsystems.DoorSubsystem;
  * subsystems, commands, and trigger mappings) should be declared here.
  */
 public class RobotContainer {
+	
   // The robot's subsystems are defined here...
   private final SwerveSubsystem swerve = new SwerveSubsystem();
   private final AcceleratorSubsystem accelerator = new AcceleratorSubsystem();
@@ -38,7 +37,7 @@ public class RobotContainer {
   private final CommandXboxController driver = new CommandXboxController(0);
   private final CommandXboxController operator = new CommandXboxController(1);
 
-  SendableChooser<Command> autoChooser = new SendableChooser<>();
+  private final AutoSelector autoSelector;
   
   SwerveInputStream swerveInputSupplier = SwerveInputStream.of(
     swerve.getDrive(), 
@@ -52,7 +51,13 @@ public class RobotContainer {
   public RobotContainer() {
 
     swerve.setDefaultCommand(swerve.drive(swerveInputSupplier));
-    
+
+	// ORDER MATTERS HERE ↓
+	configurePathPlanner();
+	swerve.setupPathPlanner();
+	autoSelector = new AutoSelector();
+	// ORDER MATTERS HERE ↑
+
     // Configure the trigger bindings
     configureBindings();
   }
@@ -71,15 +76,22 @@ public class RobotContainer {
     driver.y().onTrue(swerve.zeroGyroCommand());
   }
 
-  public void configurePathPlanner() {
-    NamedCommands.registerCommand("IntakeCommand", 
-      intake.intake());
-    NamedCommands.registerCommand("ShooterCommand",
-      null);
+  private void configurePathPlanner() {
+    NamedCommands.registerCommand("IntakeCommand", intake.intake());
+
+    NamedCommands.registerCommand("OpenDoorWithDelay",
+      new WaitCommand(0.5).andThen(door.open()));
+    NamedCommands.registerCommand("CloseDoorCommand", door.close());
+
     NamedCommands.registerCommand("TransferCommand",
       new WaitCommand(2).andThen(transfer.intake()));
     NamedCommands.registerCommand("TransferCommandInstant", transfer.intake());
 
+    /* 
+	 * TODO: no shooter / hub-aiming code exists yet. These are placeholders so the auto loads instead of crashing. Replace with real commands. 
+	 */
+    NamedCommands.registerCommand("ShooterCommand", Commands.none());
+    NamedCommands.registerCommand("RotateToHubCommand", Commands.none());
   }
 
   /**
@@ -88,6 +100,6 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return autoChooser.getSelected();
+    return autoSelector.getSelected();
   }
 }

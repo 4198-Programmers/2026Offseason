@@ -3,6 +3,8 @@ package frc.robot.subsystems.swerve;
 import java.io.File;
 import java.util.function.Supplier;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -35,7 +37,7 @@ public class SwerveSubsystem extends SubsystemBase {
                 new File(
                     Filesystem.getDeployDirectory(), 
                     "swerve")
-            ).createSwerveDrive(SwerveConstants.MAX_SPEED);
+            ).createSwerveDrive(SwerveConstants.MAX_SPEED, new Pose2d(new Translation2d(4.44, 0.634), new Rotation2d()));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -68,7 +70,7 @@ public class SwerveSubsystem extends SubsystemBase {
     try {
       config = RobotConfig.fromGUISettings();
 
-      final boolean enableFeedforward = true;
+      final boolean enableFeedforward = false;
       // Configure AutoBuilder last
       AutoBuilder.configure(
           drive::getPose,
@@ -79,13 +81,11 @@ public class SwerveSubsystem extends SubsystemBase {
           // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
           (speedsRobotRelative, moduleFeedForwards) -> {
             if (enableFeedforward) {
-              speedsRobotRelative.omegaRadiansPerSecond = -speedsRobotRelative.omegaRadiansPerSecond;
               drive.drive(
                   speedsRobotRelative,
                   drive.kinematics.toSwerveModuleStates(speedsRobotRelative),
                   moduleFeedForwards.linearForces());
             } else {
-              speedsRobotRelative.omegaRadiansPerSecond = -speedsRobotRelative.omegaRadiansPerSecond;
               drive.setChassisSpeeds(speedsRobotRelative);
             }
           },
@@ -97,7 +97,7 @@ public class SwerveSubsystem extends SubsystemBase {
               new PIDConstants(3.0, 0.0, 0.0),
               // Translation PID constants
               new PIDConstants(5.0, 0.0, 0.0)
-          // Rotation PID constants
+            // Rotation PID constants
           ),
           config,
           // The robot configuration
