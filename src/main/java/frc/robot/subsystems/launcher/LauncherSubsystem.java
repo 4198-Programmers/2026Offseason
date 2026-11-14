@@ -4,6 +4,7 @@ import java.util.function.DoubleSupplier;
 
 import com.team4198.lib.subsystems.SimpleMotorSubsystem;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class LauncherSubsystem extends SimpleMotorSubsystem {
@@ -14,6 +15,13 @@ public class LauncherSubsystem extends SimpleMotorSubsystem {
         super(LauncherConstants.CONSTANTS);
 
         this.metersToHub = metersToHub;
+    }
+
+    @Override
+    public void periodic() {
+        SmartDashboard.putNumber(getName() + "/rpm", getVelocity());
+
+        SmartDashboard.putNumber(getName() + "/setpoint", getSetpoint());
     }
 
     public Command runWithInterpolation() {
