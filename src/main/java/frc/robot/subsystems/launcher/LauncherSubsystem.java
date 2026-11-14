@@ -35,4 +35,8 @@ public class LauncherSubsystem extends SimpleMotorSubsystem {
             leader::stop
         );
     }
+
+    public boolean isNearSetpoint() {
+        return Math.abs(getError()) < 0.05 * Math.abs(getSetpoint());
+    }
 }

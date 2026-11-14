@@ -73,28 +73,9 @@
           }
         },
         {
-          "type": "parallel",
+          "type": "named",
           "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "ShooterCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "TransferCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "CloseDoorCommand"
-                }
-              }
-            ]
+            "name": "ShooterCommand"
           }
         }
       ]
