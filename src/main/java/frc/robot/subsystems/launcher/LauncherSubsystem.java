@@ -1,0 +1,38 @@
+package frc.robot.subsystems.launcher;
+
+import java.util.function.DoubleSupplier;
+
+import com.team4198.lib.subsystems.SimpleMotorSubsystem;
+
+import edu.wpi.first.wpilibj2.command.Command;
+
+public class LauncherSubsystem extends SimpleMotorSubsystem {
+
+    private DoubleSupplier metersToHub;
+    
+    public LauncherSubsystem(DoubleSupplier metersToHub) {
+        super(LauncherConstants.CONSTANTS);
+
+        this.metersToHub = metersToHub;
+    }
+
+    public Command runWithInterpolation() {
+        return runEnd(
+            () -> {
+                leader.setRPM(
+                    ShotCalculator.getRPM(
+                        metersToHub.getAsDouble()
+                    )
+                );
+            },
+            leader::stop
+        );
+    }
+
+    public Command runDefault() {
+        return runEnd(
+            () -> leader.setRPM(LauncherConstants.DEFAULT_RPM),
+            leader::stop
+        );
+    }
+}
