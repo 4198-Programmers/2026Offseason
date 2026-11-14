@@ -15,6 +15,8 @@ public class HoodSubsystem extends SimpleMotorSubsystem {
     public HoodSubsystem(DoubleSupplier metersToHub) {
         super(HoodConstants.CONSTANTS);
 
+        this.metersToHub = metersToHub;
+
         leader.resetPosition(0);
     }
 

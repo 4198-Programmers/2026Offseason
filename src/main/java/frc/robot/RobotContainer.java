@@ -124,8 +124,11 @@ public class RobotContainer {
 		operator.rightTrigger().whileTrue(
 			Commands.parallel(
 				launcher.runWithInterpolation(),
+				hood.runWithInterpolation(),
 				accelerator.in(),
-				hood.runWithInterpolation()
+				Commands.waitUntil(launcher::isNearSetpoint).andThen(
+					transfer.in()
+				)
 			)
 		);
 
@@ -133,8 +136,11 @@ public class RobotContainer {
 		operator.leftTrigger().whileTrue(
 			Commands.parallel(
 				launcher.runDefault(),
+				hood.goToDefaultPosition(),
 				accelerator.in(),
-				hood.goToDefaultPosition()
+				Commands.waitUntil(launcher::isNearSetpoint).andThen(
+					transfer.in()
+				)
 			)
 		);
 
@@ -144,11 +150,6 @@ public class RobotContainer {
 				accelerator.out(),
 				transfer.out()
 			)
-		);
-
-		// Transfer
-		operator.rightBumper().whileTrue(
-			transfer.in()
 		);
 	}
 
