@@ -4,11 +4,13 @@
 
 package frc.robot;
 
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import com.pathplanner.lib.auto.NamedCommands;
+
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -26,6 +28,7 @@ import frc.robot.subsystems.hood.HoodSubsystem;
  * subsystems, commands, and trigger mappings) should be declared here.
  */
 public class RobotContainer {
+	
   // The robot's subsystems are defined here...
   private final SwerveSubsystem swerve = new SwerveSubsystem();
   private final AcceleratorSubsystem accelerator = new AcceleratorSubsystem();
@@ -38,7 +41,7 @@ public class RobotContainer {
   private final CommandXboxController driver = new CommandXboxController(0);
   private final CommandXboxController operator = new CommandXboxController(1);
 
-  SendableChooser<Command> autoChooser = new SendableChooser<>();
+  private final AutoSelector autoSelector;
   
   SwerveInputStream swerveInputSupplier = SwerveInputStream.of(
     swerve.getDrive(), 
@@ -54,6 +57,12 @@ public class RobotContainer {
     swerve.setDefaultCommand(swerve.drive(swerveInputSupplier));
     
     hood.setDefaultCommand(hood.setPct(() -> operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
+
+	// ORDER MATTERS HERE ↓
+	configurePathPlanner();
+	swerve.setupPathPlanner();
+	autoSelector = new AutoSelector();
+	// ORDER MATTERS HERE ↑
 
     // Configure the trigger bindings
     configureBindings();
@@ -117,12 +126,30 @@ public class RobotContainer {
     );
   }
 
+  private void configurePathPlanner() {
+    NamedCommands.registerCommand("IntakeCommand", intake.in());
+
+    NamedCommands.registerCommand("OpenDoorWithDelay",
+      new WaitCommand(0.5).andThen(door.open()));
+    NamedCommands.registerCommand("CloseDoorCommand", door.close());
+
+    NamedCommands.registerCommand("TransferCommand",
+      new WaitCommand(2).andThen(transfer.in()));
+    NamedCommands.registerCommand("TransferCommandInstant", transfer.in());
+
+    /* 
+	 * TODO: no shooter / hub-aiming code exists yet. These are placeholders so the auto loads instead of crashing. Replace with real commands. 
+	 */
+    NamedCommands.registerCommand("ShooterCommand", Commands.none());
+    NamedCommands.registerCommand("RotateToHubCommand", Commands.none());
+  }
+
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return autoChooser.getSelected();
+    return autoSelector.getSelected();
   }
 }

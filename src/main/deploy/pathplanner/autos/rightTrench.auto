@@ -1,0 +1,106 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "rightTrench-rightTrenchExit"
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "rightTrenchExit-rightBallCollectStart"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "OpenDoorWithDelay"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "rightBallCollectStart-rightBallCollectEnd"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "rightBallCollectEnd-rightTrenchExit"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "rightTrenchExit-rightTrenchEnter"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "rightTrenchEnter-rightShoot"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "ShooterCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TransferCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "CloseDoorCommand"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}
