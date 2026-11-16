@@ -90,68 +90,53 @@ public class SwerveSubsystem extends SubsystemBase {
     }
 
     public void setupPathPlanner() {
-    // Load the RobotConfig from the GUI settings. You should probably
-    // store this in your Constants file
-    RobotConfig config;
-    try {
-      config = RobotConfig.fromGUISettings();
 
-      final boolean enableFeedforward = false;
-      // Configure AutoBuilder last
-      AutoBuilder.configure(
-          drive::getPose,
-          // Robot pose supplier
-          drive::resetOdometry,
-          // Method to reset odometry (will be called if your auto has a starting pose)
-          drive::getRobotVelocity,
-          // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
-          (speedsRobotRelative, moduleFeedForwards) -> {
-            if (enableFeedforward) {
-              drive.drive(
-                  speedsRobotRelative,
-                  drive.kinematics.toSwerveModuleStates(speedsRobotRelative),
-                  moduleFeedForwards.linearForces());
-            } else {
-              drive.setChassisSpeeds(speedsRobotRelative);
-            }
-          },
-          // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also
-          // optionally outputs individual module feedforwards
-          new PPHolonomicDriveController(
-              // PPHolonomicController is the built in path following controller for holonomic
-              // drive trains
-              new PIDConstants(3.0, 0.0, 0.0),
-              // Translation PID constants
-              new PIDConstants(5.0, 0.0, 0.0)
-            // Rotation PID constants
-          ),
-          config,
-          // The robot configuration
-          () -> {
-            // Boolean supplier that controls when the path will be mirrored for the red
-            // alliance
-            // This will flip the path being followed to the red side of the field.
-            // THE ORIGIN WILL REMAIN ON THE BLUE SIDE
+        RobotConfig config;
 
-            var alliance = DriverStation.getAlliance();
-            if (alliance.isPresent()) {
-              return alliance.get() == DriverStation.Alliance.Red;
-            }
-            return false;
-          },
-          this
-      // Reference to this subsystem to set requirements
-      );
+        try {
+            config = RobotConfig.fromGUISettings();
 
-    } catch (Exception e) {
-      // Handle exception as needed
-      e.printStackTrace();
-    }
+            final boolean enableFeedforward = false;
 
-    // Preload PathPlanner Path finding
-    // IF USING CUSTOM PATHFINDER ADD BEFORE THIS LINE
+            AutoBuilder.configure(
+                drive::getPose,
+                drive::resetOdometry,
+                drive::getRobotVelocity,
+                (speedsRobotRelative, moduleFeedForwards) -> {
+                    if (enableFeedforward) {
+                        drive.drive(
+                            speedsRobotRelative,
+                            drive.kinematics.toSwerveModuleStates(speedsRobotRelative),
+                            moduleFeedForwards.linearForces()
+                        );
+                    } else {
+                        drive.setChassisSpeeds(speedsRobotRelative);
+                    }
+                },
+                new PPHolonomicDriveController(
+                    // Translation PID constants
+                    new PIDConstants(3.0, 0.0, 0.0),
+              
+                    // Rotation PID constants
+                    new PIDConstants(5.0, 0.0, 0.0)
+                ),
+                config,
+                () -> {
+
+                    var alliance = DriverStation.getAlliance();
+
+                    if (alliance.isPresent()) {
+                        return alliance.get() == DriverStation.Alliance.Red;
+                    }
+
+                    return false;
+                },
+                this
+            );
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     PathfindingCommand.warmupCommand().schedule();
-  }
-
-
+    }
 }
