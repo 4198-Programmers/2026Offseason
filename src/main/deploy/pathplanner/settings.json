@@ -1,5 +1,5 @@
 {
-  "robotWidth": 0.8509,
+  "robotWidth": 0.851,
   "robotLength": 0.8509,
   "holonomicMode": true,
   "pathFolders": [
@@ -30,5 +30,7 @@
   "brModuleY": -0.273,
   "bumperOffsetX": 0.0,
   "bumperOffsetY": 0.0,
-  "robotFeatures": []
+  "robotFeatures": [
+    "{\"name\":\"Door\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":-0.578,\"y\":0.0},\"size\":{\"width\":0.851,\"length\":0.305},\"borderRadius\":0.0,\"strokeWidth\":0.01,\"filled\":false}}"
+  ]
 }
