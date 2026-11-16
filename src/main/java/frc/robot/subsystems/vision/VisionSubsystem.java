@@ -28,15 +28,8 @@ public class VisionSubsystem extends SubsystemBase {
         this.consumer = consumer;
         this.poseSupplier = poseSupplier;
 
-        LimelightHelpers.setCameraPose_RobotSpace(
-            LL, 
-            VisionConstants.LL_POSE_RELATIVE.getX(), 
-            -VisionConstants.LL_POSE_RELATIVE.getY(), 
-            VisionConstants.LL_POSE_RELATIVE.getZ(), 
-            Math.toDegrees(VisionConstants.LL_POSE_RELATIVE.getRotation().getX()), 
-            Math.toDegrees(VisionConstants.LL_POSE_RELATIVE.getRotation().getY()), 
-            Math.toDegrees(VisionConstants.LL_POSE_RELATIVE.getRotation().getZ())
-        );
+        
+
     }
 
     @Override
