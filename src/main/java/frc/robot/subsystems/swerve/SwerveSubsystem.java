@@ -43,12 +43,24 @@ public class SwerveSubsystem extends SubsystemBase {
                 new File(
                     Filesystem.getDeployDirectory(), 
                     "swerve")
-            ).createSwerveDrive(SwerveConstants.MAX_SPEED, new Pose2d(new Translation2d(4.44, 0.634), new Rotation2d()));
+            )
+            .createSwerveDrive(
+                SwerveConstants.MAX_SPEED, 
+                new Pose2d(
+                    new Translation2d(4.44, 0.634), 
+                    new Rotation2d()
+                )
+            );
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
 
         drive.getGyro().setOffset(new Rotation3d(0, 0, Math.PI / 2));
+    }
+
+    @Override
+    public void periodic() {
+        drive.updateOdometry();
     }
 
     public SwerveDrive getDrive() {
