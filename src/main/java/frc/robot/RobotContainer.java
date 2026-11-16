@@ -10,7 +10,6 @@ import frc.robot.subsystems.swerve.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.accelerator.AcceleratorSubsystem;
@@ -162,23 +161,6 @@ public class RobotContainer {
 		NamedCommands.registerCommand(
 			"OpenDoorCommand",
 			door.open()
-		);
-
-		NamedCommands.registerCommand(
-			"CloseDoorCommand", 
-			door.close()
-		);
-
-		NamedCommands.registerCommand(
-			"TransferCommand",
-			new WaitCommand(2).andThen(
-				transfer.in()
-			)
-		);
-
-		NamedCommands.registerCommand(
-			"TransferCommandInstant", 
-			transfer.in()
 		);
 
 		NamedCommands.registerCommand(
