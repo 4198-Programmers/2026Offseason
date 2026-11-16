@@ -17,7 +17,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "OpenDoorWithDelay"
+                  "name": "OpenDoorCommand"
                 }
               }
             ]
@@ -42,7 +42,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "OpenDoorWithDelay"
+                  "name": "OpenDoorCommand"
                 }
               }
             ]

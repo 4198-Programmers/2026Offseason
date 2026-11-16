@@ -159,9 +159,10 @@ public class RobotContainer {
 			intake.in()
 		);
 
-		NamedCommands.registerCommand("OpenDoorWithDelay",
-				new WaitCommand(0.5)
-				.andThen(door.open()));
+		NamedCommands.registerCommand(
+			"OpenDoorCommand",
+			door.open()
+		);
 
 		NamedCommands.registerCommand(
 			"CloseDoorCommand", 
