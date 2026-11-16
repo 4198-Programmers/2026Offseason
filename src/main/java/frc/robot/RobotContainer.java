@@ -50,7 +50,7 @@ public class RobotContainer {
 		swerve.getDrive(),
 		() -> Math.copySign(driver.getLeftY() * driver.getLeftY(), -driver.getLeftY()),
 		() -> Math.copySign(driver.getLeftX() * driver.getLeftX(), -driver.getLeftX()))
-		.withControllerRotationAxis(() -> -driver.getRightX() * 0.6)
+		.withControllerRotationAxis(() -> driver.getRightX() * 0.6)
 		.scaleTranslation(1.0)
 		.allianceRelativeControl(true);
 
