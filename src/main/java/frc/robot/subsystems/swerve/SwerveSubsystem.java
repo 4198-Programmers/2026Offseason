@@ -116,12 +116,14 @@ public class SwerveSubsystem extends SubsystemBase {
                 drive::getRobotVelocity,
                 (speedsRobotRelative, moduleFeedForwards) -> {
                     if (enableFeedforward) {
+                        speedsRobotRelative.omegaRadiansPerSecond = -speedsRobotRelative.omegaRadiansPerSecond;
                         drive.drive(
                             speedsRobotRelative,
                             drive.kinematics.toSwerveModuleStates(speedsRobotRelative),
                             moduleFeedForwards.linearForces()
                         );
                     } else {
+                        speedsRobotRelative.omegaRadiansPerSecond = -speedsRobotRelative.omegaRadiansPerSecond;
                         drive.setChassisSpeeds(speedsRobotRelative);
                     }
                 },
