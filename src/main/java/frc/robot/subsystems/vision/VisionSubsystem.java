@@ -40,9 +40,10 @@ public class VisionSubsystem extends SubsystemBase {
             LL, odometry.getRotation().getDegrees(), 0, 0, 0, 0, 0
         );
 
-        PoseEstimate poseEstimate = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(LL);
+        PoseEstimate poseEstimate = LimelightHelpers.getBotPoseEstimate_wpiBlue(LL);
 
-        if (poseEstimate == null || poseEstimate.tagCount == 0 || poseEstimate.avgTagDist > 4.0) return;
+
+        if (poseEstimate == null || poseEstimate.tagCount == 0 || poseEstimate.avgTagDist > 4.0 || poseEstimate.tagCount > 1) return;
 
         // TODO: Tune coefficient
         double xyStd = 0.05 * poseEstimate.avgTagDist * poseEstimate.avgTagDist / poseEstimate.tagCount;
