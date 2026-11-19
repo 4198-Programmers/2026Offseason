@@ -5,9 +5,22 @@
     "data": {
       "commands": [
         {
-          "type": "path",
+          "type": "race",
           "data": {
-            "pathName": "rightTrench-rightTrenchExit"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "rightTrench-rightTrenchExit"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "OpenDoorCommand"
+                }
+              }
+            ]
           }
         },
         {
@@ -29,7 +42,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "OpenDoorWithDelay"
+                  "name": "OpenDoorCommand"
                 }
               }
             ]
@@ -73,28 +86,9 @@
           }
         },
         {
-          "type": "parallel",
+          "type": "named",
           "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "ShooterCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "TransferCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "CloseDoorCommand"
-                }
-              }
-            ]
+            "name": "ShooterCommand"
           }
         }
       ]
