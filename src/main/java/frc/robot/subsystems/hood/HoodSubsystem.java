@@ -44,4 +44,18 @@ public class HoodSubsystem extends SimpleMotorSubsystem {
             leader::stop
         );
     }
+
+    public Command defaultCommand(DoubleSupplier pct) {
+        return runEnd(
+            () -> {
+                leader.setPct(pct.getAsDouble());
+
+                if (leader.getCurrent() > HoodConstants.CURRENT_SPIKE_THRESHOLD) {
+                    leader.resetPosition(0);
+                }
+            },
+            leader::stop
+
+        );
+    }
 }

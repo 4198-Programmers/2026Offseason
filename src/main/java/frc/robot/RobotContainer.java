@@ -58,7 +58,7 @@ public class RobotContainer {
 
 		swerve.setDefaultCommand(swerve.drive(swerveInputSupplier));
 
-		hood.setDefaultCommand(hood.setPct(() -> operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
+		hood.setDefaultCommand(hood.defaultCommand(() -> operator.getRightY() * HoodConstants.MANUAL_HOOD_SPEED));
 
 		// ORDER MATTERS HERE ↓
 		configurePathPlanner();

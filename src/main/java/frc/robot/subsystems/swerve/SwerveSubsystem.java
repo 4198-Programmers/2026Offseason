@@ -15,6 +15,7 @@ import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Filesystem;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.FieldConstants;
@@ -61,6 +62,12 @@ public class SwerveSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         drive.updateOdometry();
+
+        SmartDashboard.putNumber("Robot X", drive.getPose().getX());
+
+        SmartDashboard.putNumber("Robot Y", drive.getPose().getY());
+
+        SmartDashboard.putNumber("Meters To Hub", metersToHub());
     }
 
     public SwerveDrive getDrive() {

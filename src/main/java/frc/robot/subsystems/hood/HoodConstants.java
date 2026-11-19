@@ -10,7 +10,7 @@ public class HoodConstants {
 
     public static final double MAX_HOOD_ANGLE = -15.0;
 
-    public static final double CURRENT_SPIKE_THRESHOLD = 6;
+    public static final double CURRENT_SPIKE_THRESHOLD = 20.0;
 
     public static final SimpleMotorSubsystemConstants CONSTANTS = new SimpleMotorSubsystemConstants("Hood Subsystem");
 
