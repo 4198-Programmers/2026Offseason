@@ -122,13 +122,13 @@ public class RobotContainer {
 		);
 
 		// Auto Launch + Auto Hood + Accelerator
-		operator.rightTrigger().whileTrue(
-			Commands.parallel(
-				launcher.runWithInterpolation(),
-				hood.runWithInterpolation(),
-				accelerator.in()
-			)
-		);
+		// operator.leftTrigger().whileTrue(
+		// 	Commands.parallel(
+		// 		launcher.runWithInterpolation(),
+		// 		hood.runWithInterpolation(),
+		// 		accelerator.in()
+		// 	)
+		// );
 
 		// Manual Launch + Auto Hood + Accelerator
 		operator.leftTrigger().whileTrue(
@@ -148,7 +148,7 @@ public class RobotContainer {
 		);
 
 		// Transfer
-		operator.rightBumper().whileTrue(
+		operator.rightTrigger().whileTrue(
 			transfer.in()
 		);
 	}
